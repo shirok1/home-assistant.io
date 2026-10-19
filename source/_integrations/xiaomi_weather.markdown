@@ -18,7 +18,7 @@ related:
     title: Weather entity
 ---
 
-The **Xiaomi Weather** {% term integration %} provides current weather and daily, hourly, and twice-daily forecasts for cities in mainland China. Select a location on the map during setup, and the integration finds a matching city.
+The **Xiaomi Weather** {% term integration %} provides current weather and daily, hourly, and twice-daily forecasts for cities in mainland China. During setup, choose a location on the map, use a Home Assistant zone, search by city name, or enter a city ID.
 
 You can show the current weather and forecast on your dashboard with a [weather forecast card](/dashboards/weather-forecast/). You can also use the weather in automations, such as the [morning rain reminder](#automation-show-a-morning-rain-reminder) below, which reminds you to take an umbrella when it rains.
 
@@ -28,7 +28,11 @@ Your Home Assistant instance needs internet access to retrieve data from Xiaomi 
 
 {% include integrations/config_flow.md %}
 
-1. On **Choose a location**, select a location in mainland China on the map. The initial selection is your Home Assistant home location.
+1. On **Choose a location source**, choose how to find a mainland China city:
+   - **Select on map**: Select a location on the map, initially centered on your Home Assistant home location.
+   - **Use a Home Assistant zone**: Select Home or another zone to use its current coordinates.
+   - **Search by city name**: Enter a city name, such as 北京.
+   - **Enter a city ID**: Enter a nine-digit city ID, such as `101010100`. The `weathercn:101010100` format is also accepted.
 2. If more than one city matches, **Choose a city** appears. Check the city name, region, and city code, then select the matching city.
 3. On **Review location**, check the city and coordinates, then submit to verify weather access and finish setup.
 
@@ -39,11 +43,17 @@ To add another city, add the integration again. Each city can be configured only
 {% configuration_basic %}
 Location:
   description: "The location to use for weather data. Select it on the map. It defaults to your Home Assistant home location, and the integration matches its coordinates to a city."
+Zone:
+  description: "The Home Assistant zone whose coordinates will be copied during setup. Later changes to the zone do not update the weather location."
+City name:
+  description: "The city name to search for. Check the region when choosing among cities with similar names."
+City ID:
+  description: "The mainland China weather city ID to look up. Search and city ID setup use the coordinates returned for the selected city."
 City:
-  description: "The city to use for weather data. This option appears only when multiple cities match the selected coordinates."
+  description: "The city to use for weather data. This option appears only when a lookup returns multiple matching cities."
 {% endconfiguration_basic %}
 
-The selected coordinates are saved during setup. Moving your Home Assistant home location does not change this weather location. To change a configured location, remove its integration entry and add it again.
+The selected coordinates are saved during setup. Moving your Home Assistant home location or the selected zone does not change this weather location. To change a configured location, remove its integration entry and add it again.
 
 ## Supported functionality
 
@@ -126,7 +136,7 @@ The integration retrieves weather data every 15 minutes. Forecast requests use t
 
 ### No matching city
 
-Check that the selected location is in mainland China. If no city matches, select a nearby location on the map and try again. When multiple cities are listed, check the region and city code to distinguish cities with similar names.
+Check that the selected location is in mainland China. If no city matches, try another city name or select a nearby location on the map. If a city lookup returns missing or invalid coordinates, use the map instead. When multiple cities are listed, check the region and city code to distinguish cities with similar names.
 
 ### Weather cannot be retrieved
 
